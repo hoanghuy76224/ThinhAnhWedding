@@ -11,7 +11,7 @@ function storageGet(k,fallback=null){try{return localStorage.getItem(KEY+k)||fal
 function storageSet(k,v){try{localStorage.setItem(KEY+k,v)}catch{}}
 function sessionGet(k){try{return sessionStorage.getItem(KEY+k)}catch{return null}}
 function sessionSet(k,v){try{sessionStorage.setItem(KEY+k,v)}catch{}}
-function fit(){const scale=$('shell').clientWidth/445.5;const h=5825+$('tail').offsetHeight;$('canvas').style.height=h+'px';$('canvas').style.transform=`scale(${scale})`;$('shell').style.height=Math.ceil(h*scale)+'px'}
+function fit(){if(location.hash==='#admin')return;const scale=$('shell').clientWidth/445.5;const h=5825+$('tail').offsetHeight;$('canvas').style.height=h+'px';$('canvas').style.transform='none';$('canvas').style.zoom=scale;$('shell').style.height=Math.ceil(h*scale)+'px'}
 new ResizeObserver(fit).observe($('tail'));window.addEventListener('resize',fit);fit();document.fonts.ready.then(fit);
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
 const guest=(new URLSearchParams(location.search).get('guest')||new URLSearchParams(location.search).get('to')||'').trim().slice(0,80);if(guest){$('guest-name').textContent=guest;$('guestName').value=guest;fit()}
