@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dino Wedding Service//ThinhAnhWedding//VI
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:thinhanh-17012027@khunglongcon.com
+DTSTAMP:20261208T000000Z
+DTSTART:20270117T033000Z
+DTEND:20270117T063000Z
+SUMMARY:Tiệc cưới Lê Thịnh & Ngọc Ánh
+LOCATION:CTM Palace\, Tầng 4\, 131 Nguyễn Phong Sắc\, Cầu Giấy\, Hà Nội
+DESCRIPTION:Trân trọng kính mời quý gia đình chung vui cùng Lê Thịnh & Ngọc Ánh.
+END:VEVENT
+END:VCALENDAR
