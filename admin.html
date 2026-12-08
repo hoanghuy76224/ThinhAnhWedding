@@ -140,7 +140,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTim
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Đã copy')).catch(()=>prompt('Copy:',t));
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['rsvp','guest','gift','check','ty','help'].forEach(k=>$('#t-'+k).classList.toggle('hide',b.dataset.t!==k))});
 
-const HASH='a00073819f77debda12f97ce18baa5bf201aa442c81e3a51d394bf6b15711f27';
+const HASH='5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let ok=false,GKEY='';try{GKEY=sessionStorage.getItem('ta_key')||'';ok=!!GKEY&&sessionStorage.getItem('ta_ok')===HASH}catch(e){}
 
@@ -293,6 +293,6 @@ async function start(){
 }
 
 const unlock=()=>{$('#lock').remove();start()};
-if(ok)unlock();else{$('#lp').focus();$('#lf').onsubmit=async e=>{e.preventDefault();if(await sha($('#lp').value)===HASH){GKEY=(await sha('ta-guest-key|'+$('#lp').value)).slice(0,40);try{sessionStorage.setItem('ta_key',GKEY);sessionStorage.setItem('ta_ok',HASH)}catch(e){}unlock()}else{$('#lerr').textContent='Sai mật khẩu';$('#lp').value=''}}}
+if(ok)unlock();else{$('#lp').focus();$('#lf').onsubmit=async e=>{e.preventDefault();if(await sha($('#lp').value)===HASH){GKEY='4cfefb008d5231e32645dccc8fb5647b58764b6e';try{sessionStorage.setItem('ta_key',GKEY);sessionStorage.setItem('ta_ok',HASH)}catch(e){}unlock()}else{$('#lerr').textContent='Sai mật khẩu';$('#lp').value=''}}}
 </script>
 </body></html>

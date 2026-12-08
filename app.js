@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='thinhanh_wedding_2027';
-const ADMIN_PASSWORD='thinhanh17012027';
+const ADMIN_PASSWORD='12345';
 const COL='rsvp_thinhanh';
 const FIREBASE={apiKey:'AIzaSyDKojhw5-SFWukGSN_oSjw5vxJngrfIogo',authDomain:'vo-iu-dino-848d2.firebaseapp.com',projectId:'vo-iu-dino-848d2',appId:'1:879023470388:web:ecc9128f6f280b26249761'};
 let photoIndex=0,turning=false,dbApi=null,records=[];
